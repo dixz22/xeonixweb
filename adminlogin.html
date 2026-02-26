@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    /* Styling from other pages */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(270deg, #1a1a2e, grey, #1f1c2c, #928DAB, black);
+      background-size: 1400% 1400%;
+      animation: gradientBG 45s ease-in-out infinite;
+      color: #f0f0f0;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      25% {background-position: 50% 100%;}
+      50% {background-position: 100% 50%;}
+      75% {background-position: 50% 0%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.85);
+      z-index: 1200;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: white;
+      transition: all 0.3s ease;
+      line-height: 60px;
+      margin: 0;
+    }
+
+    header h1.hidden {
+      opacity: 0;
+    }
+
+    header h1.scroll-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: #f0f0f0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      letter-spacing: 1px;
+      line-height: 60px;
+    }
+
+    .menu-wrapper {
+      position: fixed;
+      top: 15px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1400;
+    }
+
+    .hamburger {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px,5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px,-6px);
+    }
+
+    .menu-text {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .menu-text.active {
+      opacity: 1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 200px;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      padding-top: 60px;
+      transition: transform 0.3s ease;
+      z-index: 1100;
+      transform: translateX(0);
+    }
+    nav a {
+      display: block;
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    nav a.active {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-weight: 600;
+    }
+    nav.active {
+      transform: translateX(250px);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+      z-index: 1050;
+    }
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    main {
+      padding: 80px 20px 80px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 140px);
+    }
+
+    .main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      color: #f0f0f0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      margin-bottom: 5px;
+    }
+
+    .main-title.fade-out {
+      opacity: 0;
+      transition: opacity 0s;
+    }
+
+    /* Login Form specific styling */
+    .login-container {
+        width: 100%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 40px;
+        margin-top: 40px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        text-align: center;
+        transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+    }
+
+    .login-container h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f0f0f0;
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    
+    .form-group input:focus {
+        outline: none;
+        border-color: #007BFF;
+        box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    }
+    
+    .login-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #007BFF;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .login-button:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-button:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+    .animated-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .animated-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* New CSS for password visibility toggle */
+    .password-container {
+      position: relative;
+    }
+    
+    .password-container input {
+        width: 100%;
+        padding-right: 40px; /* Make space for the icon */
+    }
+
+    .password-toggle-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #ccc;
+      transition: color 0.3s;
+    }
+
+    .password-toggle-icon:hover {
+        color: #fff;
+    }
+    
+    /* New CSS for success/error animations */
+    @keyframes success-pulse {
+      0% { box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+      50% { box-shadow: 0 0 40px 10px #25D366; }
+      100% { box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+    }
+
+    @keyframes error-shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-10px); }
+      80% { transform: translateX(10px); }
+      100% { transform: translateX(0); }
+    }
+
+    .login-container.success {
+      animation: success-pulse 0.8s ease forwards;
+    }
+
+    .login-container.error {
+      animation: error-shake 0.5s ease;
+    }
+
+    /* CSS untuk Notifikasi yang dipindahkan ke atas */
+    .notification {
+        position: fixed;
+        top: 70px; /* Jarak dari atas, di bawah header */
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 30px; 
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        z-index: 1500;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-align: center;
+        min-width: 280px; 
+        line-height: 1.5;
+    }
+    
+    .notification.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .notification.success {
+        background: #4CAF50; /* Hijau */
+        color: white;
+    }
+
+    .notification.error {
+        background: #DC3545; /* Merah */
+        color: white;
+    }
+    
+    .notification.warning {
+        background: #FFC107; /* Kuning */
+        color: #333; /* Teks gelap agar terbaca */
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.9);
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      transform: translateY(0);
+      transition: transform 0.4s ease;
+      z-index: 999;
+    }
+
+    footer.footer-hidden {
+      transform: translateY(100%);
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <div class="menu-wrapper">
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span class="menu-text" id="menuText">Menu</span>
+  </div>
+
+  <header>
+    <h1></h1>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+
+  <nav id="nav">
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang Kami</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="bantuan.html">Bantuan</a>
+    <a href="adminlogin.html" class="active">Admin Login</a>
+  </nav>
+
+  <main>
+    <h2 class="main-title animated-item">Login Admin</h2>
+    
+    <div class="login-container animated-item" id="login-container">
+        <h3>Masuk ke Ruang Admin</h3>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" required>
+                    <i class="fas fa-eye password-toggle-icon" id="toggle-password"></i>
+                </div>
+            </div>
+            <button type="submit" class="login-button">Masuk</button>
+        </form>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Xeonix Foundation. All Rights Reserved
+  </footer>
+
+  <div id="notification" class="notification"></div>
+
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("nav");
+    const overlay = document.getElementById("overlay");
+    const headerTitle = document.querySelector("header h1");
+    const menuText = document.getElementById("menuText");
+    const mainTitle = document.querySelector(".main-title");
+    const footer = document.querySelector("footer");
+    let lastScrollTop = 0;
+
+    setTimeout(() => {
+        if (mainTitle) mainTitle.classList.add('visible');
+    }, 100);
+
+    const animatedItems = document.querySelectorAll('.animated-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedItems.forEach(item => {
+      observer.observe(item);
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove("active");
+      nav.classList.remove("active");
+      overlay.classList.remove("active");
+      menuText.classList.remove("active");
+    }
+
+    window.addEventListener("scroll", () => {
+        const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (currentScrollTop > lastScrollTop && currentScrollTop > 100) {
+            footer.classList.remove("footer-hidden");
+        } else if (currentScrollTop < lastScrollTop && currentScrollTop > 100) {
+            footer.classList.add("footer-hidden");
+        } else if (currentScrollTop <= 100) {
+            footer.classList.remove("footer-hidden");
+        }
+    
+        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
+    });
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      nav.classList.toggle("active");
+      overlay.classList.toggle("active");
+      
+      if (nav.classList.contains("active")) {
+        menuText.classList.add("active");
+      } else {
+        closeMenu();
+      }
+    });
+
+    overlay.addEventListener("click", closeMenu);
+
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target) && !hamburger.contains(e.target) && !overlay.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    const navLinks = document.querySelectorAll('#nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+    
+    const loginForm = document.getElementById('login-form');
+    const loginContainer = document.getElementById('login-container');
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const notification = document.getElementById('notification');
+    
+    let loginAttempts = 0;
+    const maxAttempts = 3;
+
+    function showNotification(message, type) {
+        notification.textContent = message;
+        notification.classList.remove('success', 'error', 'warning');
+        notification.classList.add(type, 'show');
+        
+        if (type !== 'warning') {
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    }
+    
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      togglePassword.classList.toggle('fa-eye');
+      togglePassword.classList.toggle('fa-eye-slash');
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        loginContainer.classList.remove('success', 'error');
+        void loginContainer.offsetWidth;
+
+        const loginHistory = JSON.parse(localStorage.getItem('loginHistory')) || [];
+        const newEntry = {
+            status: (username === 'xeonix' && password === '325698147') ? 'berhasil' : 'gagal',
+            timestamp: new Date().toLocaleString()
+        };
+        loginHistory.push(newEntry);
+        localStorage.setItem('loginHistory', JSON.stringify(loginHistory));
+
+        if (username === 'xeonix' && password === '325698147') {
+            loginContainer.classList.add('success');
+            showNotification('Login berhasil!', 'success');
+            setTimeout(() => {
+                window.location.href = 'admin.html';
+            }, 800);
+        } else {
+            loginAttempts++;
+            if (loginAttempts <= maxAttempts) {
+                const remainingAttempts = maxAttempts - loginAttempts;
+                loginContainer.classList.add('error');
+                
+                let message;
+                if (remainingAttempts === 3) {
+                    message = 'Username atau password salah. Anda memiliki 3 kali kesempatan lagi.';
+                } else if (remainingAttempts === 2) {
+                    message = 'Username atau password salah. Anda memiliki 2 kali kesempatan lagi.';
+                } else if (remainingAttempts === 1) {
+                    message = 'Username atau password salah. Anda memiliki 1 kali kesempatan lagi.';
+                }
+                showNotification(message, 'error');
+            } else {
+                loginContainer.classList.add('error');
+                showNotification('Anda bukan admin', 'warning');
+                
+                loginForm.querySelector('.login-button').disabled = true;
+                document.getElementById('username').disabled = true;
+                document.getElementById('password').disabled = true;
+
+                setTimeout(() => {
+                    window.location.href = 'beranda.html';
+                }, 3000);
+            }
+        }
+    });
+  </script>
+</body>
+</html>

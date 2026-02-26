@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xeonix Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(270deg, #1a1a2e, grey, #1f1c2c, #928DAB, black);
+      background-size: 1400% 1400%;
+      animation: gradientBG 45s ease-in-out infinite;
+      color: #333;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      25% {background-position: 50% 100%;}
+      50% {background-position: 100% 50%;}
+      75% {background-position: 50% 0%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.85);
+      z-index: 1200;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: white;
+      transition: all 0.3s ease;
+      line-height: 60px;
+      margin: 0;
+    }
+    
+    header h1.hidden {
+      opacity: 0;
+    }
+
+    header h1.scroll-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: #f0f0f0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      letter-spacing: 1px;
+      line-height: 60px;
+    }
+
+    /* Hamburger + Menu text container */
+    .menu-wrapper {
+      position: fixed;
+      top: 15px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1400;
+    }
+
+    .hamburger {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px,5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px,-6px);
+    }
+
+    .menu-text {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .menu-text.active {
+      opacity: 1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 200px;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      padding-top: 60px;
+      transition: transform 0.3s ease;
+      z-index: 1100;
+      transform: translateX(0);
+    }
+    nav a {
+      display: block;
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    nav a.active {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-weight: 600;
+    }
+    nav.active {
+      transform: translateX(250px);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+      z-index: 1050;
+    }
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    main {
+      padding: 80px 20px 80px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      color: #f0f0f0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      margin-bottom: 5px;
+      animation: fadeUp 1.5s ease;
+    }
+    
+    .tagline {
+      font-size: 16px;
+      font-style: italic;
+      color: #b0b0b0;
+      margin-bottom: 40px;
+      animation: fadeUp 1.5s ease;
+    }
+    
+    .section-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: #f0f0f0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .main-title.fade-out {
+      opacity: 0;
+      transition: opacity 0s;
+    }
+
+    .content-wrapper {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .content-wrapper::before,
+    .content-wrapper::after {
+      display: none;
+    }
+
+    /* Aturan untuk semua elemen yang akan dianimasikan */
+    .animated-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .animated-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .content-section {
+      position: relative;
+      padding: 40px 0;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    
+    .content-section:nth-child(2) {
+      flex-direction: row-reverse;
+    }
+
+    .section-image {
+      flex-shrink: 0;
+      width: 200px;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .section-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      transition: background 0.4s ease;
+    }
+
+    .image-1 {
+      background-image: url('foto1.jpg');
+    }
+    
+    .image-2 {
+      background-image: url('foto2.jpg');
+    }
+
+    .section-content {
+      flex-grow: 1;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 35px;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .section-content::before {
+      display: none;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #f0f0f0;
+      margin-bottom: 20px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #f0f0f0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes fadeUp {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .content-wrapper::before,
+      .content-wrapper::after {
+        display: none;
+      }
+      
+      .content-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .content-section:nth-child(2) {
+        flex-direction: column;
+      }
+
+      .section-content {
+        transform: none !important;
+        margin: 0 !important;
+      }
+      
+      .section-image {
+        width: 100%;
+        height: 200px;
+      }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.9);
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      transform: translateY(0);
+      transition: transform 0.4s ease;
+      z-index: 999;
+    }
+
+    footer.footer-hidden {
+      transform: translateY(100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-wrapper">
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span class="menu-text" id="menuText">Menu</span>
+  </div>
+
+  <header>
+    <h1>Welcome</h1>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+
+  <nav id="nav">
+    <a href="index.html" class="active">Beranda</a>
+    <a href="tentang.html">Tentang Kami</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="bantuan.html">Bantuan</a>
+  </nav>
+
+  <main>
+    <h2 class="main-title">Xeonix Foundation</h2>
+    <p class="tagline animated-item">Connecting Learners, Creating Leaders</p>
+
+    <div class="content-wrapper">
+      <div class="content-section">
+        <div class="section-image image-1 animated-item"></div>
+        <div class="section-content animated-item">
+          <h3 class="section-title">Sumber Pengetahuan Digital Kredibel</h3>
+          <p class="section-text">
+            Xeonix Foundation berdedikasi sebagai platform terdepan yang menyediakan <b>materi edukasi digital</b>
+            berkualitas tinggi, dirancang untuk individu yang ingin memperdalam keahlian di bidang teknologi.
+            Kami menyajikan konten yang telah diverifikasi oleh para ahli, memastikan setiap e-book dan
+            modul kami memenuhi standar profesional dan relevan dengan perkembangan industri terkini.
+            Fokus utama kami adalah pada penyajian informasi yang <b>komprehensif dan mudah diakses</b>,
+            membuka peluang bagi setiap orang untuk belajar dan berkembang secara mandiri.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-heading animated-item">Visi dan Misi Kami</h2>
+      
+      <div class="content-section">
+        <div class="section-image image-2 animated-item"></div>
+        <div class="section-content animated-item">
+          <h3 class="section-title">Visi & Misi</h3>
+          <p class="section-text">
+            <b>Visi:</b> Menjadi institusi terdepan yang memajukan ekosistem digital dengan menyediakan sumber daya terpercaya dan edukasi transformasional. Kami berkomitmen penuh untuk memberdayakan setiap individu agar memiliki kompetensi dan kepercayaan diri dalam menavigasi serta mengukir masa depan digital yang lebih aman dan inovatif.
+            <br><br>
+            <b>Misi:</b> Kami berdedikasi untuk secara konsisten mengembangkan dan menyajikan kurikulum yang mutakhir dan relevan di bidang <b>cybersecurity</b> dan <b>programming</b>. Melalui pendekatan pembelajaran yang interaktif dan berorientasi pada praktik, kami memfasilitasi setiap peserta untuk menguasai keterampilan teknis yang esensial, sekaligus menumbuhkan pola pikir analitis dan kreatif.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Xeonix Foundation. All Rights Reserved
+  </footer>
+
+  <script>
+    // Disable browser's automatic scroll restoration
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("nav");
+    const overlay = document.getElementById("overlay");
+    const headerTitle = document.querySelector("header h1");
+    const menuText = document.getElementById("menuText");
+    const mainTitle = document.querySelector(".main-title");
+    const footer = document.querySelector("footer");
+    let lastScrollTop = 0;
+
+    const animatedItems = document.querySelectorAll('.animated-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedItems.forEach(item => {
+      observer.observe(item);
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove("active");
+      nav.classList.remove("active");
+      overlay.classList.remove("active");
+      menuText.classList.remove("active");
+      
+      headerTitle.classList.remove("hidden");
+      
+      setTimeout(() => {
+        checkScroll();
+      }, 50);
+    }
+
+    function checkScroll() {
+      if (!nav.classList.contains("active")) {
+        const mainTitleRect = mainTitle.getBoundingClientRect();
+        const headerHeight = 60;
+        
+        if (mainTitleRect.bottom < headerHeight) {
+          headerTitle.textContent = "Xeonix Foundation";
+          headerTitle.classList.add("scroll-title");
+          mainTitle.classList.add("fade-out");
+        } else {
+          headerTitle.textContent = "Welcome";
+          headerTitle.classList.remove("scroll-title");
+          mainTitle.classList.remove("fade-out");
+        }
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+        const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (currentScrollTop > lastScrollTop && currentScrollTop > 100) {
+            footer.classList.remove("footer-hidden");
+        } else if (currentScrollTop < lastScrollTop && currentScrollTop > 100) {
+            footer.classList.add("footer-hidden");
+        } else if (currentScrollTop <= 100) {
+            footer.classList.remove("footer-hidden");
+        }
+    
+        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
+        
+        checkScroll();
+    });
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      nav.classList.toggle("active");
+      overlay.classList.toggle("active");
+      
+      if (nav.classList.contains("active")) {
+        headerTitle.classList.add("hidden");
+        menuText.classList.add("active");
+      } else {
+        closeMenu();
+      }
+    });
+
+    overlay.addEventListener("click", closeMenu);
+
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target) && !hamburger.contains(e.target) && !overlay.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    const navLinks = document.querySelectorAll('#nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    checkScroll();
+  </script>
+</body>
+</html>
